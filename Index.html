@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador de Procesos y Ciclos Termodinámicos</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+<h1><i class="fa-solid fa-fire"></i> Simulador</h1>
+<p>Simulador Interactivo de Procesos y Ciclos Termodinámicos</p>
+</header>
+
+<main class="contenedor">
+
+<section class="panel">
+
+<h2>Configuración del problema</h2>
+
+<div class="grupo">
+<label>Número de estados</label>
+
+<select id="numeroEstados">
+<option value="2">2 Estados</option>
+<option value="3">3 Estados</option>
+<option value="4" selected>4 Estados</option>
+</select>
+</div>
+
+<h2>Estados del sistema</h2>
+
+<table class="tablaEstados">
+
+<tr>
+<th>Estado</th>
+<th>P (kPa)</th>
+<th>V (m³)</th>
+<th>T (°C)</th>
+<th>U (kJ)</th>
+</tr>
+
+<tr>
+<td>1</td>
+<td><input id="p1" type="number" placeholder="Presión"></td>
+<td><input id="v1" type="number" placeholder="Volumen"></td>
+<td><input id="t1" type="number" placeholder="Temperatura"></td>
+<td><input id="u1" type="number" placeholder="Energía interna"></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td><input id="p2" type="number" placeholder="Presión"></td>
+<td><input id="v2" type="number" placeholder="Volumen"></td>
+<td><input id="t2" type="number" placeholder="Temperatura"></td>
+<td><input id="u2" type="number" placeholder="Energía interna"></td>
+</tr>
+
+<tr id="estado3">
+<td>3</td>
+<td><input id="p3" type="number" placeholder="Presión"></td>
+<td><input id="v3" type="number" placeholder="Volumen"></td>
+<td><input id="t3" type="number" placeholder="Temperatura"></td>
+<td><input id="u3" type="number" placeholder="Energía interna"></td>
+</tr>
+
+<tr id="estado4">
+<td>4</td>
+<td><input id="p4" type="number" placeholder="Presión"></td>
+<td><input id="v4" type="number" placeholder="Volumen"></td>
+<td><input id="t4" type="number" placeholder="Temperatura"></td>
+<td><input id="u4" type="number" placeholder="Energía interna"></td>
+</tr>
+
+</table>
+
+<h2>Procesos</h2>
+
+<div class="grupo">
+<label>Proceso 1 → 2</label>
+<select id="proceso12">
+<option>Adiabático</option>
+<option>Isobárico</option>
+<option>Isocórico</option>
+<option>Isotérmico</option>
+</select>
+</div>
+
+<div class="grupo" id="grupo23">
+<label>Proceso 2 → 3</label>
+<select id="proceso23">
+<option>Isobárico</option>
+<option>Adiabático</option>
+<option>Isocórico</option>
+<option>Isotérmico</option>
+</select>
+</div>
+
+<div class="grupo" id="grupo34">
+<label>Proceso 3 → 4</label>
+<select id="proceso34">
+<option>Adiabático</option>
+<option>Isobárico</option>
+<option>Isocórico</option>
+<option>Isotérmico</option>
+</select>
+</div>
+
+<div class="grupo" id="grupo41">
+<label>Proceso 4 → 1</label>
+<select id="proceso41">
+<option>Isocórico</option>
+<option>Isobárico</option>
+<option>Adiabático</option>
+<option>Isotérmico</option>
+</select>
+</div>
+
+<div class="botones">
+<button id="btnResolver"><i class="fa-solid fa-calculator"></i> Resolver</button>
+<button id="btnAnimar"><i class="fa-solid fa-play"></i> Simular</button>
+<button id="btnMatlab"><i class="fa-solid fa-chart-line"></i> Generar MATLAB (.m)</button>
+<button id="btnReiniciar"><i class="fa-solid fa-rotate-left"></i> Reiniciar</button>
+</div>
+
+</section>
+
+<section class="animacion">
+
+<h2>Visualización</h2>
+
+<div class="escenario">
+
+<div class="deposito">
+<div class="tituloDeposito"><i class="fa-solid fa-fire"></i> Depósito de calor</div>
+<div class="llamas">🔥🔥🔥</div>
+</div>
+
+<div id="flechaCalor" class="flechaCalor">↓↓↓↓</div>
+
+<div class="sistema">
+<div class="tituloSistema">Sistema</div>
+<div class="energia">
+<span id="textoEnergia">Esperando datos...</span>
+</div>
+</div>
+
+<div class="piston">
+<div id="barraPiston" class="barra"></div>
+<div id="cabezaPiston" class="cabeza"></div>
+</div>
+
+<div id="flechaTrabajo" class="flechaTrabajo">→</div>
+
+</div>
+
+</section>
+
+</main>
+
+<section class="resultados">
+
+<h2>Resultados del proceso</h2>
+
+<div class="tarjetas">
+
+    <div class="tarjeta">
+        <h3>ΔU</h3>
+        <p id="resultadoDU">--</p>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Trabajo</h3>
+        <p id="resultadoW">--</p>
+    </div>
+
+    <div class="tarjeta">
+        <h3>Calor</h3>
+        <p id="resultadoQ">--</p>
+    </div>
+
+</div>
+
+<h2 style="margin-top:30px;">Resultados del ciclo</h2>
+
+<table class="tablaResultados">
+
+    <thead>
+
+        <tr>
+
+            <th>Proceso</th>
+            <th>ΔU (kJ)</th>
+            <th>W (kJ)</th>
+            <th>Q (kJ)</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        <tr>
+            <td>1 → 2</td>
+            <td id="du12">--</td>
+            <td id="w12">--</td>
+            <td id="q12">--</td>
+        </tr>
+
+        <tr>
+            <td>2 → 3</td>
+            <td id="du23">--</td>
+            <td id="w23">--</td>
+            <td id="q23">--</td>
+        </tr>
+
+        <tr>
+            <td>3 → 4</td>
+            <td id="du34">--</td>
+            <td id="w34">--</td>
+            <td id="q34">--</td>
+        </tr>
+
+        <tr>
+            <td>4 → 1</td>
+            <td id="du41">--</td>
+            <td id="w41">--</td>
+            <td id="q41">--</td>
+        </tr>
+
+        <tr>
+
+            <th>Total</th>
+
+            <th id="duTotal">--</th>
+
+            <th id="wTotal">--</th>
+
+            <th id="qTotal">--</th>
+
+        </tr>
+
+    </tbody>
+
+</table>
+
+<div id="mensaje" class="mensaje">
+Configure los estados y presione Resolver.
+</div>
+
+</section>
+
+<footer>
+Simulador - Primera Ley de la Termodinámica<br>
+<strong>Q = ΔU + W</strong>
+</footer>
+
+<script src="calculos.js"></script>
+<script src="script.js"></script>
+<script src="octave.js"></script>
+
+</body>
+</html>
